@@ -2,4 +2,4 @@
 
 ## Folder includes one .R script file: 
 
-`data wrangling_analyses_plotting.R` contains code to import and prepare the datasets for analyses, fit candidate models and compare them using AICc, extract parameter estimates, and produce the figures presented in the manuscript.
+`data_processing_analyses_plotting.R` contains code to import and prepare the datasets for analyses, fit candidate models and compare them using AICc, extract parameter estimates, and produce the figures presented in the manuscript.
