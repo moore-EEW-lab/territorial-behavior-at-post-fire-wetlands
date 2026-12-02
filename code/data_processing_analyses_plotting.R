@@ -164,7 +164,7 @@ habitattemp_summary <- habitat_dat %>%
 
 # Create a data frame for the analysis by rejoining the summary data with the full data frame by the sampling unit
 mean_habitat_dat <- habitat_dat %>%
-  distinct(date, fire, sitetype,  sitename, .keep_all = TRUE) %>% 
+  distinct(date, fire, sitetype, sitename, .keep_all = TRUE) %>% 
   left_join(habitattemp_summary, by = c("date", "sitename"))
 
 # Subset to only necessary columns
@@ -196,7 +196,7 @@ condition_dat <- bodysize_dat %>%
 table(condition_dat$genus_species, condition_dat$sitetype) # check which species retained (should be L. proxima, L. quadrimaculata, and S. internum)
 
 
-### Calculate ordinary least-squares (OLS) residual mass as a proxy of body condition ###
+### Calculate ordinary least-squares (OLS) residuals from log-transformed length-mass relationships as a proxy for body condition ###
 
 # Create an empty condition column for all species
 condition_dat$condition <- NA_real_ 
@@ -239,7 +239,7 @@ condition_dat$sitetype <- factor(condition_dat$sitetype, levels = c("Burned", "U
 ###############################
 
 # Dragonfly species included in territorial behavior models
-behavior_dat  %>% select(genus_species, m_wing_color) %>% distinct() %>% arrange(genus_species)
+behavior_dat %>% select(genus_species, m_wing_color) %>% distinct() %>% arrange(genus_species)
 
 # Dragonfly species included in body temperature models
 mean_bodytemp_dat %>% select(genus_species, m_wing_color) %>% distinct() %>% arrange(genus_species)
@@ -967,7 +967,7 @@ intxtrials_fig <- ggplot(intxtrials_intx.frame, aes(x = m_wing_color, y = pred, 
 
 
 ###############################
-# Figure 2c: Log-transformed mean fight duration weighted by the number of observations contributing to the mean
+# Figure 2c: Mean fight duration
 ###############################
 
 ### Bootstrap the 95% CIs for the model in the main text
@@ -978,7 +978,7 @@ mean_duration_wt_intx <- lmer(log(mean_duration_seconds) ~ sitetype * m_wing_col
 # Create the data frame for prediction with all combinations
 mean_duration_wt_intx.frame <- expand.grid(sitetype = c('Burned', 'Unburned'), m_wing_color = c('n', 'y'))
 
-# Predicted fixed effects for the new prediction data frame from the mixed-effects model
+# Calculate predictions from the fixed effects of the mixed-effects model
 # Since we fit log(mean_duration_seconds) in the model, the predictions are pred_log_mean_duration_seconds
 mean_duration_wt_intx.frame$pred_log_mean_duration_seconds <- predict(mean_duration_wt_intx, newdata = mean_duration_wt_intx.frame, re.form = NA)
 
@@ -1035,7 +1035,7 @@ habitattemp_sitetype <- lmer(temp_mean ~ sitetype + (1|fire), data = mean_habita
 # Create the data frame for prediction with all combinations
 habitattemp_sitetype.frame <- expand.grid(sitetype = c('Burned', 'Unburned'))
 
-# Predicted fixed effects for the new prediction data frame from the mixed-effects model
+# Calculate predictions from the fixed effects of the mixed-effects model
 habitattemp_sitetype.frame$pred <- predict(habitattemp_sitetype, newdata = habitattemp_sitetype.frame, re.form = NA)
 
 # Define bootstrap function for the predictions
@@ -1082,7 +1082,7 @@ max_bodytemp_intx <- lmer(bodytemp_max ~ sitetype * m_wing_color + (1|fire) + (1
 # Create the data frame for prediction with all combinations
 max_bodytemp_intx.frame <- expand.grid(sitetype = c('Burned', 'Unburned'), m_wing_color = c('n', 'y'))
 
-# Predicted fixed effects for the new prediction data frame from the mixed-effects model
+# Calculate predictions from the fixed effects of the mixed-effects model
 max_bodytemp_intx.frame$pred <- predict(max_bodytemp_intx, newdata = max_bodytemp_intx.frame, re.form = NA)
 
 # Define bootstrap function for the predictions
