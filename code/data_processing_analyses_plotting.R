@@ -17,7 +17,7 @@ bodysize_dat <- read.csv("bodysize_dat.csv") # Dragonfly body length & mass
 
 
 #####################################################################
-### Prepare data frames prior to modelling
+### Prepare data frames prior to modeling
 #####################################################################
 
 ###############################
@@ -25,7 +25,7 @@ bodysize_dat <- read.csv("bodysize_dat.csv") # Dragonfly body length & mass
 ###############################
 
 # Subset behavior_dat to only defensive behavior (territorial fights)
-fight_dat <- subset(behavior_dat, behavior == 'D')
+fight_dat <- subset(behavior_dat, behavior == "D")
 
 # Subset defensive observations to only those with durations
 duration_dat <- fight_dat[!is.na(fight_dat$duration_seconds), ]
@@ -33,8 +33,8 @@ duration_dat <- fight_dat[!is.na(fight_dat$duration_seconds), ]
 # Calculate the mean fight duration per sampling unit and number of fights contributing to the mean (N)
 duration_summary <- duration_dat %>%
   group_by(focal_id, obs_location_id, decimaltime) %>% 
-  summarise(mean_duration_seconds = mean(duration_seconds, na.rm = TRUE), 
-                   N = n()) %>% ungroup() 
+  summarize(mean_duration_seconds = mean(duration_seconds, na.rm = TRUE),
+            N = n()) %>% ungroup() 
 
 # Create a data frame for the analysis by rejoining the summary data with the full data frame by the sampling unit
 mean_duration_dat <- duration_dat %>%
@@ -45,7 +45,7 @@ mean_duration_dat <- duration_dat %>%
 mean_duration_dat <- subset(mean_duration_dat, select = c(date, fire, sitetype, sitename, latitude, longitude, obs_location_id, decimaltime, 
                                                           family, genus, genus_species, focal_id, m_wing_color, behavior, mean_duration_seconds, N))
 
-# Convert nominal variables to factors before modelling
+# Convert nominal variables to factors before modeling
 mean_duration_dat <- mean_duration_dat %>% mutate(across(c(fire, sitetype, m_wing_color), as.factor))
 
 
@@ -58,7 +58,7 @@ defensive_summary <- behavior_dat %>%
   group_by(focal_id, obs_location_id, decimaltime) %>%
   summarize(
     defensive_obs = sum(behavior == "D"),
-    non_defensive_obs = sum(behavior %in% c("HP","PE")),
+    non_defensive_obs = sum(behavior %in% c("HP", "PE")),
     total_obs = n()) %>% ungroup() 
 
 # Create a data frame for the analysis by rejoining the summary data with the full data frame by the sampling unit
@@ -67,10 +67,10 @@ defensive_dat <- behavior_dat %>%
   left_join(defensive_summary, by = c("focal_id", "obs_location_id", "decimaltime"))
 
 # Subset to only necessary columns
-defensive_dat <- subset(defensive_dat, select = c(date, fire, sitetype, sitename,obs_location_id, decimaltime, 
+defensive_dat <- subset(defensive_dat, select = c(date, fire, sitetype, sitename, obs_location_id, decimaltime, 
                                                   family, genus, genus_species, focal_id, m_wing_color, defensive_obs, non_defensive_obs, total_obs)) 
 
-# Convert nominal variables to factors before modelling
+# Convert nominal variables to factors before modeling
 defensive_dat <- defensive_dat %>% mutate(across(c(fire, sitetype, m_wing_color), as.factor))
 
 
@@ -79,7 +79,7 @@ defensive_dat <- defensive_dat %>% mutate(across(c(fire, sitetype, m_wing_color)
 ###############################
 
 # Subset behavior_dat to only defensive behavior (territorial fights)
-fight_dat <- subset(behavior_dat, behavior == 'D')
+fight_dat <- subset(behavior_dat, behavior == "D")
 
 # Calculate the number of interspecific vs intraspecific fights and total fights per sampling unit 
 fight_type_summary <- fight_dat %>%
@@ -98,12 +98,12 @@ fight_type_dat <- fight_dat %>%
 fight_type_dat <- subset(fight_type_dat, select = c(date, fire, sitetype, sitename, obs_location_id, decimaltime, 
                                                     family, genus, genus_species, focal_id, m_wing_color, interspecific, intraspecific, total_fights)) 
 
-# Convert nominal variables to factors before modelling
+# Convert nominal variables to factors before modeling
 fight_type_dat <- fight_type_dat %>% mutate(across(c(fire, sitetype, m_wing_color), as.factor))
 
 
 ###############################
-# Thermoregulating probability
+# Probability of perching
 ###############################
 
 # Calculate the number of perching vs patrolling and fighting observations and total behaviors observed per sampling unit
@@ -111,7 +111,7 @@ thermoreg_summary <- behavior_dat %>%
   group_by(focal_id, obs_location_id, decimaltime) %>%
   summarize(
     perching_obs = sum(behavior == "PE"),
-    non_perching_obs = sum(behavior %in% c("HP","D")),
+    non_perching_obs = sum(behavior %in% c("HP", "D")),
     total_obs = n()) %>% ungroup() 
 
 # Create a data frame for the analysis by rejoining the summary data with the full data frame by the sampling unit
@@ -123,7 +123,7 @@ thermoreg_dat <- behavior_dat %>%
 thermoreg_dat <- subset(thermoreg_dat, select = c(date, fire, sitetype, sitename, obs_location_id, decimaltime, 
                                                   family, genus, genus_species, focal_id, m_wing_color, perching_obs, non_perching_obs, total_obs)) 
 
-# Convert nominal variables to factors before modelling
+# Convert nominal variables to factors before modeling
 thermoreg_dat <- thermoreg_dat %>% mutate(across(c(fire, sitetype, m_wing_color), as.factor))
 
 
@@ -131,12 +131,12 @@ thermoreg_dat <- thermoreg_dat %>% mutate(across(c(fire, sitetype, m_wing_color)
 # Body temperature
 ###############################
 
-# If an individual was photographed more than once on a given date, average the measurements
+# If an individual was photographed more than once, average the measurements
 sum(table(bodytemp_dat$focal_id) > 1) # 23 individuals with more than one measurement
 
 temp_summary <- bodytemp_dat %>%
   group_by(focal_id) %>% 
-  summarise(bodytemp_max = mean(bodytemp_max_c, na.rm = TRUE), # Average an individual's max temperature measurements
+  summarize(bodytemp_max = mean(bodytemp_max_c, na.rm = TRUE), # Average an individual's max temperature measurements
             bodytemp_mean = mean(bodytemp_mean_c, na.rm = TRUE), # Average an individual's mean temperature measurements
             N = n()) %>% ungroup() 
 
@@ -149,7 +149,7 @@ mean_bodytemp_dat <- bodytemp_dat %>%
 mean_bodytemp_dat <- subset(mean_bodytemp_dat, select = c(date, fire, sitetype, sitename, obs_location_id, decimaltime, image_id, focal_id, 
                                                           family, genus, genus_species, m_wing_color, bodytemp_max, bodytemp_mean, N)) 
 
-# Convert nominal variables to factors before modelling
+# Convert nominal variables to factors before modeling
 mean_bodytemp_dat <- mean_bodytemp_dat %>% mutate(across(c(fire, sitetype, m_wing_color), as.factor))
 
 
@@ -160,17 +160,17 @@ mean_bodytemp_dat <- mean_bodytemp_dat %>% mutate(across(c(fire, sitetype, m_win
 # Calculate mean temperature per site/date to reduce temporal autocorrelation 
 habitattemp_summary <- habitat_dat %>%
   group_by(date, sitename) %>%
-  summarise(temp_mean = mean(temperature, na.rm = TRUE), .groups = "keep") %>% ungroup()  
+  summarize(temp_mean = mean(temperature, na.rm = TRUE), .groups = "keep") %>% ungroup()  
 
 # Create a data frame for the analysis by rejoining the summary data with the full data frame by the sampling unit
 mean_habitat_dat <- habitat_dat %>%
-  distinct(date, sitename, fire, sitetype,  sitename, .keep_all = TRUE) %>% 
+  distinct(date, fire, sitetype,  sitename, .keep_all = TRUE) %>% 
   left_join(habitattemp_summary, by = c("date", "sitename"))
 
 # Subset to only necessary columns
 mean_habitat_dat <- subset(mean_habitat_dat, select = c(date, fire, sitetype, sitename, decimaltime, temp_mean))
 
-# Convert nominal variables to factors before modelling
+# Convert nominal variables to factors before modeling
 mean_habitat_dat <- mean_habitat_dat %>% mutate(across(c(fire, sitetype, sitename), as.factor))
 
 
@@ -191,12 +191,12 @@ territory_dat <- territory_dat %>% mutate(across(c(fire, sitetype, sitename), as
 
 # Subset bodysize_dat to only species with at least 5 measurements in both burned and unburned sites
 condition_dat <- bodysize_dat %>%
-  group_by(genus_species) %>% filter(sum(sitetype == "Burned") >= 5, sum(sitetype == "Unburned") >= 5 ) %>% ungroup()
+  group_by(genus_species) %>% filter(sum(sitetype == "Burned") >= 5, sum(sitetype == "Unburned") >= 5) %>% ungroup()
 
 table(condition_dat$genus_species, condition_dat$sitetype) # check which species retained (should be L. proxima, L. quadrimaculata, and S. internum)
 
 
-### Calculate ordinary least-squares (OLS) residual mass as a proxy of body condition
+### Calculate ordinary least-squares (OLS) residual mass as a proxy of body condition ###
 
 # Create an empty condition column for all species
 condition_dat$condition <- NA_real_ 
@@ -223,15 +223,15 @@ condition_dat$condition[condition_dat$genus_species == "Sympetrum_internum"] <- 
 
 # Check how many condition indices were calculated per species
 table(condition_dat$genus_species) 
-condition_dat %>% group_by(genus_species) %>% summarise(n_condition = sum(!is.na(condition))) # n_condition should match # observations per species
+condition_dat %>% group_by(genus_species) %>% summarize(n_condition = sum(!is.na(condition))) # n_condition should match # observations per species
 
-# Convert sitetype to a factor before modelling
+# Convert sitetype to a factor before modeling
 condition_dat$sitetype <- factor(condition_dat$sitetype, levels = c("Burned", "Unburned"))
 
 
 
 #####################################################################
-### Supplementary information & analyses in the main text
+### Analyses in the main text and supplementary information
 #####################################################################
 
 ###############################
@@ -239,7 +239,7 @@ condition_dat$sitetype <- factor(condition_dat$sitetype, levels = c("Burned", "U
 ###############################
 
 # Dragonfly species included in territorial behavior models
-duration_dat %>% select(genus_species, m_wing_color) %>% distinct() %>% arrange(genus_species)
+behavior_dat  %>% select(genus_species, m_wing_color) %>% distinct() %>% arrange(genus_species)
 
 # Dragonfly species included in body temperature models
 mean_bodytemp_dat %>% select(genus_species, m_wing_color) %>% distinct() %>% arrange(genus_species)
@@ -381,6 +381,7 @@ evidence(mean_bodytemp_aic, model.high = "Wing ornaments x habitat type", model.
 evidence(mean_bodytemp_aic, model.high = "Wing ornaments x habitat type", model.low = "Intercept") 
 # 1.90
 
+
 # Parameter estimates - refit linear mixed-effects models using restricted maximum likelihood
 mean_bodytemp_intx <- lmer(bodytemp_mean ~ sitetype * m_wing_color + (1|fire) + (1|date) + (1|obs_location_id) + (1|genus) + (1|genus_species), data = mean_bodytemp_dat)
 emmeans(mean_bodytemp_intx, pairwise ~ sitetype | m_wing_color, infer = c(TRUE, FALSE))$contrasts 
@@ -405,8 +406,8 @@ emmeans(mean_bodytemp_sitetype, pairwise ~ sitetype, infer = c(TRUE, FALSE))$con
 
 mean_bodytemp_intercept <- lmer(bodytemp_mean ~ 1 + (1|fire) + (1|date) + (1|obs_location_id) + (1|genus) + (1|genus_species), data = mean_bodytemp_dat)
 emmeans(mean_bodytemp_intercept, ~ 1, infer = c(TRUE, FALSE))
-        # 1 emmean   SE   df lower.CL upper.CL
-# 1 overall  32.36 1.33 1.87    26.22    38.50
+#  1       emmean   SE   df lower.CL upper.CL
+#  overall  32.36 1.33 1.87    26.22    38.50
 # 
 # Degrees-of-freedom method: kenward-roger 
 # Confidence level used: 0.95
@@ -515,7 +516,7 @@ emmeans(intxtrials_intercept, ~ 1, type = 'response', infer = c(TRUE, FALSE))
 
 
 ###############################
-# Table S7 & main text: linear mixed-effects models of log-transformed mean fight duration weighted by the # observations contributing to the mean
+# Table S7 & main text: linear mixed-effects models of log-transformed mean fight duration weighted by the number of observations contributing to the mean
 ###############################
 
 # Test hypotheses using AICc model comparison - fit linear mixed-effects models using maximum likelihood for comparison 
@@ -562,9 +563,9 @@ emmeans(mean_duration_wt_sitetype, pairwise ~ sitetype, type = 'response', infer
 # Intervals are back-transformed from the log scale
 
 mean_duration_wt_intercept <- lmer(log(mean_duration_seconds) ~ 1 + (1|fire) + (1|date) + (1|obs_location_id) + (1|genus) + (1|genus_species), weights = N, data = mean_duration_dat)
-emmeans(mean_duration_intercept, ~ 1, type = 'response', infer = c(TRUE, FALSE))
+emmeans(mean_duration_wt_intercept, ~ 1, type = 'response', infer = c(TRUE, FALSE))
 #  1       response    SE   df lower.CL upper.CL
-#  overall     2.23 0.861 2.33    0.522     9.56
+#  overall     2.48 0.826 2.37    0.721     8.55
 # 
 # Degrees-of-freedom method: kenward-roger 
 # Confidence level used: 0.95 
@@ -572,7 +573,7 @@ emmeans(mean_duration_intercept, ~ 1, type = 'response', infer = c(TRUE, FALSE))
 
 
 ###############################
-# Table S8 & main text: linear mixed-effects models mean daily microhabitat temperature
+# Table S8 & main text: linear mixed-effects models of mean daily microhabitat temperature
 ###############################
 
 # Test hypotheses using AICc model comparison - fit linear mixed-effects models using maximum likelihood for comparison 
@@ -645,7 +646,6 @@ emmeans(max_bodytemp_intx, pairwise ~ sitetype | m_wing_color, infer = c(TRUE, F
 # Degrees-of-freedom method: kenward-roger 
 # Confidence level used: 0.95 
 
-
 max_bodytemp_sitetype <- lmer(bodytemp_max ~ sitetype + (1|fire) + (1|date) + (1|obs_location_id) + (1|genus) + (1|genus_species), data = mean_bodytemp_dat)
 emmeans(max_bodytemp_sitetype, pairwise ~ sitetype, infer = c(TRUE, FALSE))$contrasts 
 #  contrast          estimate  SE   df lower.CL upper.CL
@@ -656,12 +656,11 @@ emmeans(max_bodytemp_sitetype, pairwise ~ sitetype, infer = c(TRUE, FALSE))$cont
 
 max_bodytemp_intercept <- lmer(bodytemp_max ~ 1 + (1|fire) + (1|date) + (1|obs_location_id) + (1|genus) + (1|genus_species), data = mean_bodytemp_dat)
 emmeans(max_bodytemp_intercept, ~ 1, infer = c(TRUE, FALSE)) 
-        # 1 emmean   SE   df lower.CL upper.CL
+# 1         emmean   SE   df lower.CL upper.CL
 # 1 overall  32.83 1.38 1.98    26.82    38.83
 
 # Degrees-of-freedom method: kenward-roger 
 # Confidence level used: 0.95
-
 
 
 ###############################
@@ -716,10 +715,10 @@ emmeans(thermotrials_sitetype, pairwise ~ sitetype, type = 'response', infer = c
 
 
 ###############################
-# Table S11 & main text: generalized linear models of the percent of aquatic vegetation cover (defensible mating habitat)
+# Table S11 & main text: generalized linear models of the proportion of pond area covered by aquatic vegetation (defensible mating habitat)
 ###############################
 
-# Test hypotheses using AICc model comparison- fit using maximum likelihood for comparison
+# Test hypotheses using AICc model comparison
 ML_prop_veg_sitetype <- glmmTMB(prop_area_veg ~ sitetype, REML = FALSE, family = beta_family(link = "logit"), data = territory_dat)
 ML_prop_veg_intercept <- glmmTMB(prop_area_veg ~ 1, REML = FALSE, family = beta_family(link = "logit"), data = territory_dat)
 
@@ -734,7 +733,7 @@ evidence(prop_veg_aic, model.high = "Habitat type", model.low = "Intercept")
 # 2.53
 
 
-# Parameter estimates - refit using restricted maximum likelihood
+# Parameter estimates
 prop_veg_sitetype <- glmmTMB(prop_area_veg ~ sitetype, family = beta_family(link = "logit"), data = territory_dat)
 prop_veg_intercept <- glmmTMB(prop_area_veg ~ 1, family = beta_family(link = "logit"), data = territory_dat)
 
@@ -872,7 +871,7 @@ dev.off()
 
 ### Bootstrap the 95% CIs for the model in the main text
 
-# Main text model of the probability of interspecific fights vs intraspecific fights
+# Main text model of the probability of observing territorial fights
 dtrials_intercept <- glmer(cbind(defensive_obs, total_obs - defensive_obs) ~ 1 + (1|fire) + (1|date) + (1|obs_location_id) + (1|genus) + (1|genus_species), family = binomial(link = "logit"), data = defensive_dat)
 
 # Create the prediction data frame
@@ -883,7 +882,7 @@ dtrials_intercept.frame$pred <- predict(dtrials_intercept, newdata = dtrials_int
 
 # Define bootstrap function for the predictions
 dtrials_intercept.myFunc <- function(model) {
-  predict(model, newdata = dtrials_intercept.frame, re.form = NA, type = "response") # type ='response = back transformed
+  predict(model, newdata = dtrials_intercept.frame, re.form = NA, type = "response") # type = "response" returns predictions on the probability scale
 }
 
 ### Run bootstrap
@@ -968,7 +967,7 @@ intxtrials_fig <- ggplot(intxtrials_intx.frame, aes(x = m_wing_color, y = pred, 
 
 
 ###############################
-# Figure 2c: Log-transformed mean fight duration weighted by the # observations contributing to the mean
+# Figure 2c: Log-transformed mean fight duration weighted by the number of observations contributing to the mean
 ###############################
 
 ### Bootstrap the 95% CIs for the model in the main text
@@ -1077,7 +1076,7 @@ habitattemp_fig <- ggplot(habitattemp_sitetype.frame, aes(x = sitetype, y = pred
 
 ### Bootstrap the 95% CIs for the model in the main text
 
-# Main text model of dragonfly body temperature
+# Main text model of dragonfly maximum body temperature
 max_bodytemp_intx <- lmer(bodytemp_max ~ sitetype * m_wing_color + (1|fire) + (1|date) + (1|obs_location_id) + (1|genus) + (1|genus_species), data = mean_bodytemp_dat)
 
 # Create the data frame for prediction with all combinations
@@ -1176,18 +1175,18 @@ thermotrials_fig <- ggplot(thermotrials_intx.frame, aes(x = m_wing_color, y = pr
 
 
 ###############################
-# Figure 3d: Mating territory
+# Figure 3d: Aquatic vegetation cover (defensible mating habitat)
 ###############################
 
 ### Bootstrap the 95% CIs for the model in the main text
 
-# Main text model of mating territory
+# Main text model of aquatic vegetation cover
 prop_veg_sitetype <- glmmTMB(prop_area_veg ~ sitetype, family = beta_family(link = "logit"), data = territory_dat)
 
 # Create the data frame for prediction with all combinations
 prop_veg_sitetype.frame <- expand.grid(sitetype = c('Burned', 'Unburned'))
 
-# Predicted fixed effects for the new prediction data frame from the mixed-effects model. Use type = "response" to back-transform logit scale predictions to proportions
+# Predicted values from the beta regression model. Use type = "response" to back-transform predictions from the logit scale to proportions
 prop_veg_sitetype.frame$pred <- predict(prop_veg_sitetype, newdata = prop_veg_sitetype.frame, re.form = NA, type = "response")
 
 # Define bootstrap function for the predictions
@@ -1209,7 +1208,7 @@ prop_veg_sitetype.frame$uci <- mod.pred.prop_veg_sitetype.boot[,2] # upper bound
 # Inspect the bootstrapped prediction frame
 head(prop_veg_sitetype.frame) 
 
-# Multiply bootstrapped predictions by 100 to display percentages
+# Multiply predictions, standard errors, and confidence limits by 100 to display percentages
 pct_veg_sitetype.frame <- prop_veg_sitetype.frame %>% as.data.frame() %>% mutate(across(c(pred, se, lci, uci), ~ .x * 100))
 
 # Multiply raw data proportions by 100 to display percentages
@@ -1236,7 +1235,7 @@ prop_veg_fig <- ggplot(pct_veg_sitetype.frame, aes(x = sitetype, y = pred, color
 BW_condition_sitetype <- lm(condition ~ sitetype, na.action = na.fail, data = condition_dat, subset = genus_species == "Leucorrhinia_proxima")
 
 # Extract estimated marginal means and 95% CIs and convert to data frame for plotting
-em_BW_condition_sitetype <- emmeans(BW_condition_sitetype, ~ sitetype, infer = c(TRUE, FALSE)) %>% as.data.frame
+em_BW_condition_sitetype <- emmeans(BW_condition_sitetype, ~ sitetype, infer = c(TRUE, FALSE)) %>% as.data.frame()
 
 # Plot: Leucorrhinia proxima
 BW_condition_fig <- ggplot(em_BW_condition_sitetype, aes(x = sitetype, y = emmean, color = sitetype, group = sitetype)) +
@@ -1261,7 +1260,7 @@ BW_condition_fig <- ggplot(em_BW_condition_sitetype, aes(x = sitetype, y = emmea
 FSS_condition_sitetype <- lm(condition ~ sitetype, na.action = na.fail, data = condition_dat, subset = genus_species == "Libellula_quadrimaculata")
 
 # Extract estimated marginal means and 95% CIs and convert to data frame for plotting
-em_FSS_condition_sitetype <- emmeans(FSS_condition_sitetype, ~ sitetype, infer = c(TRUE, FALSE)) %>% as.data.frame
+em_FSS_condition_sitetype <- emmeans(FSS_condition_sitetype, ~ sitetype, infer = c(TRUE, FALSE)) %>% as.data.frame()
 
 # Plot: Libellula quadrimaculata
 FSS_condition_fig <- ggplot(em_FSS_condition_sitetype, aes(x = sitetype, y = emmean, color = sitetype, group = sitetype)) +
@@ -1286,7 +1285,7 @@ FSS_condition_fig <- ggplot(em_FSS_condition_sitetype, aes(x = sitetype, y = emm
 CM_condition_sitetype <- lm(condition ~ sitetype, na.action = na.fail, data = condition_dat, subset = genus_species == "Sympetrum_internum")
 
 # Extract estimated marginal means and 95% CIs and convert to data frame for plotting
-em_CM_condition_sitetype <- emmeans(CM_condition_sitetype, ~ sitetype, infer = c(TRUE, FALSE)) %>% as.data.frame
+em_CM_condition_sitetype <- emmeans(CM_condition_sitetype, ~ sitetype, infer = c(TRUE, FALSE)) %>% as.data.frame()
 
 # Plot: Sympetrum internum
 CM_condition_fig <- ggplot(em_CM_condition_sitetype, aes(x = sitetype, y = emmean, color = sitetype, group = sitetype)) +
@@ -1382,7 +1381,6 @@ ggsave("combined_habitat_fig.png", combined_habitat_fig, width = 165, height = 1
 #####################################
 
 ### Combine body condition figures ###
-
 combined_condition_fig <- wrap_plots(
   BW_condition_fig + figs_theme + theme(plot.margin = margin(2, 0, 0, 2), legend.position = "none"),
   FSS_condition_fig + figs_theme + theme(plot.margin = margin(2, 0, 0, 0), legend.position = "none", axis.title.y = element_blank(), axis.text.y = element_blank(), axis.text.y.left = element_blank()),
