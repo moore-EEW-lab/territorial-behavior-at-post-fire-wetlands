@@ -17,7 +17,7 @@ This folder contains four CSV files. The structure and variables of each dataset
 
 **Columns:** 18. *date, fire, sitetype, sitename, latitude, longitude, obs_location_id, time, decimaltime, family, genus, genus_species, focal_id, m_wing_color, behavior, duration_seconds, interaction_type, opponent_species*
 
-**Missing values:** NA indicates non-applicable values for duration_seconds, interaction_type, and opponent_species when behavior is not a defensive interaction.
+**Missing values:** NA indicates non-applicable values for *duration_seconds*, *interaction_type*, and *opponent_species* when *behavior* is not a defensive interaction.
 
 ### Variable descriptions
 
