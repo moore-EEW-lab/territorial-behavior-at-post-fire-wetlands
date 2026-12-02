@@ -55,7 +55,11 @@ This folder contains four CSV files. The structure and variables of each dataset
 -   “y” = yes (present)
 -   “n” = no (absent)
 
-**`behavior`:** categorical variable describing the observed behavior of the focal individual. - “D” = defensive interaction (territorial fight) - “HP” = hovering/patrolling (in flight) - “PE” = perching
+**`behavior`:** categorical variable describing the observed behavior of the focal individual:
+
+-   “D” = defensive interaction (territorial fight)
+-   “HP” = hovering/patrolling (in flight)
+-   “PE” = perching
 
 **`duration_seconds`:** continuous variable corresponding to the duration (seconds) of a defensive interaction.
 
